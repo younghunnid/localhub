@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsHub - Your Trusted News Source</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'news-blue': '#1e40af',
+                        'news-light-blue': '#3b82f6',
+                        'news-gray': '#6b7280'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .breaking-news-scroll {
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <!-- Top Bar -->
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                <div class="text-sm text-news-gray">
+                    <span id="current-date"></span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-news-blue hover:text-news-light-blue">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-news-blue hover:text-news-light-blue">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-news-blue hover:text-news-light-blue">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Main Header -->
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-bold text-news-blue cursor-pointer" onclick="showHomepage()">NewsHub</h1>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2 w-96">
+                    <input type="text" placeholder="Search news..." class="bg-transparent flex-1 outline-none text-sm" id="search-input">
+                    <button onclick="performSearch()" class="text-news-gray hover:text-news-blue">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center">
+                    <button class="md:hidden" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="border-t border-gray-200">
+                <div class="flex space-x-1 sm:space-x-2 md:space-x-4 lg:space-x-6 xl:space-x-8 py-3 overflow-x-auto scrollbar-hide px-2" id="main-nav">
+                    <a href="#" onclick="showHomepage()" class="text-news-blue font-semibold whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Home</a>
+                    <a href="#" onclick="showCategory('politics')" class="text-news-gray hover:text-news-blue whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Politics</a>
+                    <a href="#" onclick="showCategory('sports')" class="text-news-gray hover:text-news-blue whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Sports</a>
+                    <a href="#" onclick="showCategory('entertainment')" class="text-news-gray hover:text-news-blue whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Entertainment</a>
+                    <a href="#" onclick="showCategory('tech')" class="text-news-gray hover:text-news-blue whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Tech</a>
+                    <a href="#" onclick="showCategory('business')" class="text-news-gray hover:text-news-blue whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Business</a>
+                    <a href="#" onclick="showCategory('health')" class="text-news-gray hover:text-news-blue whitespace-nowrap text-sm sm:text-base md:text-lg lg:text-xl px-2 sm:px-3 md:px-4 py-2 flex-shrink-0">Health</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News Banner -->
+    <div class="bg-red-600 text-white py-2 overflow-hidden">
+        <div class="flex items-center">
+            <span class="bg-white text-red-600 px-3 py-1 text-sm font-bold mr-4">BREAKING</span>
+            <div class="breaking-news-scroll whitespace-nowrap">
+                <span class="text-sm">Major climate summit reaches historic agreement • Tech stocks surge after AI breakthrough • Election results show surprising turnout • Global markets respond to economic policy changes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Homepage Content -->
+        <div id="homepage-content">
+            <!-- Featured Story -->
+            <section class="mb-12">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-2/3">
+                            <svg class="w-full h-64 sm:h-72 md:h-80 lg:h-96 bg-gray-200" viewBox="0 0 800 400">
+                                <rect width="800" height="400" fill="#e5e7eb"/>
+                                <rect x="50" y="50" width="700" height="200" fill="#3b82f6" opacity="0.8"/>
+                                <text x="400" y="160" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Featured News Image</text>
+                                <circle cx="200" cy="300" r="30" fill="#fbbf24"/>
+                                <rect x="300" y="280" width="200" height="40" fill="#10b981"/>
+                            </svg>
+                        </div>
+                        <div class="md:w-1/3 p-6">
+                            <span class="text-news-blue text-sm font-semibold">FEATURED</span>
+                            <h2 class="text-2xl font-bold text-gray-900 mt-2 mb-4 cursor-pointer hover:text-news-blue" onclick="showArticle('featured-story')">
+                                Revolutionary Climate Technology Shows Promise in Global Trials
+                            </h2>
+                            <p class="text-news-gray mb-4">Scientists worldwide are reporting breakthrough results from new carbon capture technology that could transform environmental protection efforts...</p>
+                            <div class="flex items-center text-sm text-news-gray">
+                                <span>By Sarah Johnson</span>
+                                <span class="mx-2">•</span>
+                                <span>2 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Sections -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Politics -->
+                <section>
+                    <h3 class="text-xl font-bold text-news-blue mb-4 border-b-2 border-news-blue pb-2">Politics</h3>
+                    <div class="space-y-4">
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('politics-1')">
+                            <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-2" viewBox="0 0 300 150">
+                                <rect width="300" height="150" fill="#e5e7eb"/>
+                                <rect x="20" y="20" width="260" height="80" fill="#dc2626" opacity="0.7"/>
+                                <text x="150" y="70" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Political News</text>
+                            </svg>
+                            <h4 class="font-semibold text-gray-900 mb-1">Senate Passes Major Infrastructure Bill</h4>
+                            <p class="text-sm text-news-gray">Bipartisan support leads to historic investment...</p>
+                        </article>
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('politics-2')">
+                            <h4 class="font-semibold text-gray-900 mb-1">Election Security Measures Updated</h4>
+                            <p class="text-sm text-news-gray">New protocols implemented nationwide...</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Sports -->
+                <section>
+                    <h3 class="text-xl font-bold text-news-blue mb-4 border-b-2 border-news-blue pb-2">Sports</h3>
+                    <div class="space-y-4">
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('sports-1')">
+                            <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-2" viewBox="0 0 300 150">
+                                <rect width="300" height="150" fill="#e5e7eb"/>
+                                <circle cx="150" cy="75" r="40" fill="#16a34a" opacity="0.8"/>
+                                <text x="150" y="80" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Sports</text>
+                            </svg>
+                            <h4 class="font-semibold text-gray-900 mb-1">Championship Finals Set for This Weekend</h4>
+                            <p class="text-sm text-news-gray">Two powerhouse teams prepare for showdown...</p>
+                        </article>
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('sports-2')">
+                            <h4 class="font-semibold text-gray-900 mb-1">Olympic Training Facilities Upgraded</h4>
+                            <p class="text-sm text-news-gray">Athletes benefit from new technology...</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Entertainment -->
+                <section>
+                    <h3 class="text-xl font-bold text-news-blue mb-4 border-b-2 border-news-blue pb-2">Entertainment</h3>
+                    <div class="space-y-4">
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('entertainment-1')">
+                            <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-2" viewBox="0 0 300 150">
+                                <rect width="300" height="150" fill="#e5e7eb"/>
+                                <polygon points="120,40 180,40 200,110 100,110" fill="#f59e0b" opacity="0.8"/>
+                                <text x="150" y="80" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Entertainment</text>
+                            </svg>
+                            <h4 class="font-semibold text-gray-900 mb-1">Film Festival Announces Award Winners</h4>
+                            <p class="text-sm text-news-gray">Independent films take center stage...</p>
+                        </article>
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('entertainment-2')">
+                            <h4 class="font-semibold text-gray-900 mb-1">Streaming Platform Launches New Series</h4>
+                            <p class="text-sm text-news-gray">Original content expands with drama series...</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Technology -->
+                <section>
+                    <h3 class="text-xl font-bold text-news-blue mb-4 border-b-2 border-news-blue pb-2">Technology</h3>
+                    <div class="space-y-4">
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('tech-1')">
+                            <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-2" viewBox="0 0 300 150">
+                                <rect width="300" height="150" fill="#e5e7eb"/>
+                                <rect x="50" y="30" width="200" height="90" fill="#8b5cf6" opacity="0.8"/>
+                                <circle cx="100" cy="60" r="8" fill="white"/>
+                                <circle cx="150" cy="60" r="8" fill="white"/>
+                                <circle cx="200" cy="60" r="8" fill="white"/>
+                                <text x="150" y="100" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Tech News</text>
+                            </svg>
+                            <h4 class="font-semibold text-gray-900 mb-1">AI Breakthrough in Medical Diagnosis</h4>
+                            <p class="text-sm text-news-gray">Machine learning improves accuracy rates...</p>
+                        </article>
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('tech-2')">
+                            <h4 class="font-semibold text-gray-900 mb-1">Cybersecurity Measures Enhanced</h4>
+                            <p class="text-sm text-news-gray">New protocols protect user data...</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Business -->
+                <section>
+                    <h3 class="text-xl font-bold text-news-blue mb-4 border-b-2 border-news-blue pb-2">Business</h3>
+                    <div class="space-y-4">
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('business-1')">
+                            <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-2" viewBox="0 0 300 150">
+                                <rect width="300" height="150" fill="#e5e7eb"/>
+                                <rect x="40" y="40" width="220" height="70" fill="#059669" opacity="0.8"/>
+                                <rect x="60" y="60" width="20" height="30" fill="white"/>
+                                <rect x="90" y="50" width="20" height="40" fill="white"/>
+                                <rect x="120" y="45" width="20" height="45" fill="white"/>
+                                <rect x="150" y="40" width="20" height="50" fill="white"/>
+                                <text x="150" y="130" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Business</text>
+                            </svg>
+                            <h4 class="font-semibold text-gray-900 mb-1">Stock Market Reaches Record Highs</h4>
+                            <p class="text-sm text-news-gray">Investor confidence drives market surge...</p>
+                        </article>
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('business-2')">
+                            <h4 class="font-semibold text-gray-900 mb-1">Major Corporate Merger Announced</h4>
+                            <p class="text-sm text-news-gray">$15 billion deal creates industry leader...</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Health -->
+                <section>
+                    <h3 class="text-xl font-bold text-news-blue mb-4 border-b-2 border-news-blue pb-2">Health</h3>
+                    <div class="space-y-4">
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('health-1')">
+                            <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-2" viewBox="0 0 300 150">
+                                <rect width="300" height="150" fill="#e5e7eb"/>
+                                <circle cx="150" cy="75" r="50" fill="#dc2626" opacity="0.8"/>
+                                <rect x="140" y="65" width="20" height="5" fill="white"/>
+                                <rect x="147.5" y="57.5" width="5" height="20" fill="white"/>
+                                <text x="150" y="135" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Health</text>
+                            </svg>
+                            <h4 class="font-semibold text-gray-900 mb-1">Breakthrough Cancer Treatment Shows Promise</h4>
+                            <p class="text-sm text-news-gray">New immunotherapy approach succeeds...</p>
+                        </article>
+                        <article class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showArticle('health-2')">
+                            <h4 class="font-semibold text-gray-900 mb-1">Mental Health Awareness Campaign Launched</h4>
+                            <p class="text-sm text-news-gray">Initiative aims to reduce stigma...</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <section class="bg-news-blue text-white rounded-lg p-8 text-center">
+                <h3 class="text-2xl font-bold mb-4">Stay Informed</h3>
+                <p class="mb-6">Get the latest news delivered straight to your inbox</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-2 rounded text-gray-900" required>
+                    <button type="submit" class="bg-white text-news-blue px-6 py-2 rounded font-semibold hover:bg-gray-100">Subscribe</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Article Content (Hidden by default) -->
+        <div id="article-content" class="hidden">
+            <article class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <button onclick="showHomepage()" class="text-news-blue hover:text-news-light-blue">← Back to Home</button>
+                    </div>
+                    <span id="article-category" class="text-news-blue text-sm font-semibold block mb-2"></span>
+                    <h1 id="article-title" class="text-4xl font-bold text-gray-900 mb-4"></h1>
+                    <div class="flex items-center text-news-gray text-sm mb-6">
+                        <span id="article-author"></span>
+                        <span class="mx-2">•</span>
+                        <span id="article-date"></span>
+                    </div>
+                </div>
+                
+                <div id="article-image" class="mb-8"></div>
+                
+                <div id="article-body" class="prose prose-lg max-w-none text-gray-700 leading-relaxed"></div>
+                
+                <!-- Related Stories -->
+                <div class="mt-12 border-t pt-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Related Stories</h3>
+                    <div id="related-stories" class="grid md:grid-cols-3 gap-6"></div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Category Content (Hidden by default) -->
+        <div id="category-content" class="hidden">
+            <div class="mb-6">
+                <button onclick="showHomepage()" class="text-news-blue hover:text-news-light-blue mb-4">← Back to Home</button>
+                <h1 id="category-title" class="text-3xl font-bold text-gray-900"></h1>
+            </div>
+            <div id="category-articles" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Admin Content (Hidden by default) -->
+        <div id="admin-content" class="hidden">
+            <div class="mb-6">
+                <button onclick="showHomepage()" class="text-news-blue hover:text-news-light-blue mb-4">← Back to Home</button>
+                <h1 class="text-3xl font-bold text-gray-900">Content Management</h1>
+                <p class="text-news-gray mt-2">Add and manage articles for different categories</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="bg-white rounded-lg shadow-lg mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-1 sm:space-x-2 md:space-x-4 lg:space-x-6 xl:space-x-8 px-2 sm:px-4 lg:px-6 overflow-x-auto scrollbar-hide">
+                        <button onclick="showAdminCategory('politics')" class="admin-tab py-4 px-1 sm:px-2 border-b-2 border-transparent text-news-gray hover:text-news-blue hover:border-news-blue font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base flex-shrink-0" data-category="politics">Politics</button>
+                        <button onclick="showAdminCategory('sports')" class="admin-tab py-4 px-1 sm:px-2 border-b-2 border-transparent text-news-gray hover:text-news-blue hover:border-news-blue font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base flex-shrink-0" data-category="sports">Sports</button>
+                        <button onclick="showAdminCategory('entertainment')" class="admin-tab py-4 px-1 sm:px-2 border-b-2 border-transparent text-news-gray hover:text-news-blue hover:border-news-blue font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base flex-shrink-0" data-category="entertainment">Entertainment</button>
+                        <button onclick="showAdminCategory('tech')" class="admin-tab py-4 px-1 sm:px-2 border-b-2 border-transparent text-news-gray hover:text-news-blue hover:border-news-blue font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base flex-shrink-0" data-category="tech">Technology</button>
+                        <button onclick="showAdminCategory('business')" class="admin-tab py-4 px-1 sm:px-2 border-b-2 border-transparent text-news-gray hover:text-news-blue hover:border-news-blue font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base flex-shrink-0" data-category="business">Business</button>
+                        <button onclick="showAdminCategory('health')" class="admin-tab py-4 px-1 sm:px-2 border-b-2 border-transparent text-news-gray hover:text-news-blue hover:border-news-blue font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base flex-shrink-0" data-category="health">Health</button>
+                    </nav>
+                </div>
+
+                <!-- Breaking News Editor -->
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Edit Breaking News</h3>
+                    <form onsubmit="updateBreakingNews(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Breaking News Text</label>
+                            <textarea id="breaking-news-input" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-news-blue focus:border-transparent" placeholder="Enter breaking news text..." required></textarea>
+                            <p class="text-xs text-gray-500 mt-1">Separate multiple news items with " • " (bullet points)</p>
+                        </div>
+                        <div class="flex justify-end space-x-4">
+                            <button type="button" onclick="resetBreakingNews()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">Reset to Default</button>
+                            <button type="submit" class="px-6 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Update Breaking News</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Add Article Form -->
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Add New Article</h3>
+                    <form id="add-article-form" onsubmit="addArticle(event)" class="space-y-4">
+                        <input type="hidden" id="selected-category" value="politics">
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Article Title</label>
+                            <input type="text" id="article-title-input" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-news-blue focus:border-transparent" placeholder="Enter article title..." required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Author Name</label>
+                            <input type="text" id="article-author-input" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-news-blue focus:border-transparent" placeholder="Enter author name..." required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Article Summary</label>
+                            <textarea id="article-summary-input" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-news-blue focus:border-transparent" placeholder="Brief summary for article preview..." required></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Article Content</label>
+                            <textarea id="article-content-input" rows="8" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-news-blue focus:border-transparent" placeholder="Write your full article content here. Use paragraph breaks for better formatting..." required></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Article Image (Optional)</label>
+                            <div class="flex items-center space-x-4">
+                                <input type="file" id="article-image-input" accept="image/*" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-news-blue focus:border-transparent" onchange="previewImage()">
+                                <button type="button" onclick="clearImage()" class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600">Clear</button>
+                            </div>
+                            <div id="image-preview" class="mt-2 hidden">
+                                <img id="preview-img" class="w-full max-w-md h-48 object-cover rounded border" alt="Image preview">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end space-x-4">
+                            <button type="button" onclick="clearForm()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">Clear</button>
+                            <button type="submit" class="px-6 py-2 bg-news-blue text-white rounded-md hover:bg-news-light-blue">Add Article</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Existing Articles -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-900">Existing Articles</h3>
+                    <p class="text-news-gray mt-1">Manage articles in the selected category</p>
+                </div>
+                <div id="admin-articles-list" class="p-6">
+                    <!-- Sample Articles Section -->
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Sample Articles (Click to Edit)</h4>
+                        <div id="sample-articles-list" class="space-y-3">
+                            <!-- Sample articles will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- User Articles Section -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Your Articles</h4>
+                        <div id="user-articles-list">
+                            <!-- User articles will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">NewsHub</h3>
+                    <p class="text-gray-400">Your trusted source for breaking news and in-depth analysis.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showCategory('politics')" class="hover:text-white">Politics</a></li>
+                        <li><a href="#" onclick="showCategory('sports')" class="hover:text-white">Sports</a></li>
+                        <li><a href="#" onclick="showCategory('entertainment')" class="hover:text-white">Entertainment</a></li>
+                        <li><a href="#" onclick="showCategory('tech')" class="hover:text-white">Technology</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NewsHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User-generated articles storage
+        let userArticles = {
+            politics: [],
+            sports: [],
+            entertainment: [],
+            tech: [],
+            business: [],
+            health: []
+        };
+
+        // Breaking news storage
+        let currentBreakingNews = "Major climate summit reaches historic agreement • Tech stocks surge after AI breakthrough • Election results show surprising turnout • Global markets respond to economic policy changes";
+
+        // Sample articles data - Now with 6 articles per category
+        const articles = {
+            'featured-story': {
+                category: 'ENVIRONMENT',
+                title: 'Revolutionary Climate Technology Shows Promise in Global Trials',
+                author: 'Sarah Johnson',
+                date: '2 hours ago',
+                content: `
+                    <p>Scientists worldwide are reporting breakthrough results from new carbon capture technology that could transform environmental protection efforts across the globe.</p>
+                    
+                    <p>The innovative system, developed through international collaboration, has shown remarkable efficiency in removing carbon dioxide from the atmosphere during extensive field trials conducted over the past 18 months.</p>
+                    
+                    <p>"We're seeing capture rates that exceed our most optimistic projections," said Dr. Maria Rodriguez, lead researcher at the International Climate Research Institute. "This technology could be a game-changer in our fight against climate change."</p>
+                    
+                    <p>The trials, conducted across five continents, demonstrated the system's ability to operate effectively in diverse environmental conditions, from arctic regions to tropical climates.</p>
+                    
+                    <p>Initial deployment is planned for major industrial centers, with the goal of reducing atmospheric carbon levels by 15% within the next decade. The technology has already attracted significant investment from both government agencies and private sector partners.</p>
+                    
+                    <p>Environmental groups have cautiously welcomed the development, emphasizing that technological solutions must work alongside policy changes and behavioral shifts to address the climate crisis effectively.</p>
+                `
+            },
+            // Politics Articles (6 total)
+            'politics-1': {
+                category: 'POLITICS',
+                title: 'Senate Passes Major Infrastructure Bill',
+                author: 'Michael Chen',
+                date: '4 hours ago',
+                content: `
+                    <p>In a rare display of bipartisan cooperation, the Senate has passed a comprehensive infrastructure bill that promises to modernize the nation's transportation, energy, and communication systems.</p>
+                    
+                    <p>The legislation, which passed with a vote of 68-32, allocates $1.2 trillion over the next decade for critical infrastructure improvements including roads, bridges, broadband expansion, and clean energy initiatives.</p>
+                    
+                    <p>"This is about building for the future," said Senator Patricia Williams, one of the bill's primary sponsors. "We're not just fixing what's broken – we're creating the foundation for the next generation of American prosperity."</p>
+                    
+                    <p>The bill includes provisions for electric vehicle charging stations, modernization of the power grid, and significant investments in public transportation systems across major metropolitan areas.</p>
+                    
+                    <p>Opposition voices have raised concerns about the long-term fiscal impact, but supporters argue that the economic benefits will far outweigh the costs through job creation and improved economic efficiency.</p>
+                `
+            },
+            'politics-2': {
+                category: 'POLITICS',
+                title: 'Election Security Measures Updated',
+                author: 'Jennifer Walsh',
+                date: '5 hours ago',
+                content: `
+                    <p>New protocols have been implemented nationwide to enhance election security and ensure voting integrity across all jurisdictions.</p>
+                    
+                    <p>The comprehensive security measures include advanced encryption for electronic voting systems, enhanced voter verification processes, and improved audit capabilities for post-election reviews.</p>
+                    
+                    <p>"These updates represent the most significant advancement in election security in decades," said Election Security Director Mark Stevens. "We're committed to maintaining public trust in our democratic processes."</p>
+                    
+                    <p>The new protocols have been tested extensively and will be fully operational for upcoming elections at all levels of government.</p>
+                `
+            },
+            'politics-3': {
+                category: 'POLITICS',
+                title: 'Budget Committee Reviews Annual Spending',
+                author: 'Robert Martinez',
+                date: '6 hours ago',
+                content: `
+                    <p>The Budget Committee has begun its comprehensive review of annual government spending, focusing on key priority areas and fiscal responsibility.</p>
+                    
+                    <p>Committee members are examining expenditures across defense, education, healthcare, and infrastructure sectors to ensure optimal allocation of taxpayer funds.</p>
+                    
+                    <p>"We have a responsibility to ensure every dollar is spent wisely," said Committee Chair Senator Lisa Thompson. "This review will help us identify areas for improvement and investment."</p>
+                    
+                    <p>The review process is expected to take several weeks, with public hearings scheduled to gather input from various stakeholders.</p>
+                `
+            },
+            'politics-4': {
+                category: 'POLITICS',
+                title: 'International Trade Agreement Signed',
+                author: 'Diana Chen',
+                date: '8 hours ago',
+                content: `
+                    <p>A landmark international trade agreement has been signed, promising significant economic benefits and strengthened diplomatic relations between partner nations.</p>
+                    
+                    <p>The comprehensive agreement covers technology transfer, agricultural exports, and manufacturing partnerships, creating new opportunities for businesses and workers.</p>
+                    
+                    <p>"This agreement represents a new chapter in international cooperation," said Trade Representative James Wilson. "We expect to see immediate benefits in job creation and economic growth."</p>
+                    
+                    <p>Implementation will begin next quarter, with full benefits expected within 18 months.</p>
+                `
+            },
+            'politics-5': {
+                category: 'POLITICS',
+                title: 'Healthcare Policy Reforms Proposed',
+                author: 'Sarah Kim',
+                date: '10 hours ago',
+                content: `
+                    <p>Comprehensive healthcare policy reforms have been proposed to improve access, affordability, and quality of medical care nationwide.</p>
+                    
+                    <p>The proposed changes include expanded coverage options, reduced prescription drug costs, and increased funding for rural healthcare facilities.</p>
+                    
+                    <p>"Healthcare is a fundamental right, and these reforms will help ensure everyone has access to quality care," said Health Secretary Dr. Maria Rodriguez.</p>
+                    
+                    <p>Public comment periods will begin next month, allowing citizens and healthcare professionals to provide input on the proposed changes.</p>
+                `
+            },
+            'politics-6': {
+                category: 'POLITICS',
+                title: 'Education Funding Initiative Launched',
+                author: 'Thomas Anderson',
+                date: '12 hours ago',
+                content: `
+                    <p>A major education funding initiative has been launched to modernize schools and expand access to educational technology across the nation.</p>
+                    
+                    <p>The $2.5 billion program will focus on upgrading classroom technology, training teachers in digital literacy, and providing high-speed internet access to underserved communities.</p>
+                    
+                    <p>"Education is the foundation of our future," said Education Secretary Jennifer Walsh. "This investment will prepare our students for the challenges and opportunities of tomorrow."</p>
+                    
+                    <p>The initiative will be rolled out over three years, with priority given to schools in low-income areas.</p>
+                `
+            },
+            // Sports Articles (6 total)
+            'sports-1': {
+                category: 'SPORTS',
+                title: 'Championship Finals Set for This Weekend',
+                author: 'Alex Thompson',
+                date: '6 hours ago',
+                content: `
+                    <p>Two powerhouse teams are preparing for what promises to be an epic showdown in this weekend's championship finals, with both sides bringing impressive winning streaks into the decisive match.</p>
+                    
+                    <p>The defending champions will face their toughest challenge yet against a team that has dominated the regular season with an unprecedented 18-game winning streak.</p>
+                    
+                    <p>"We've been preparing for this moment all season," said team captain Jessica Martinez. "The energy in practice has been incredible, and we're ready to leave everything on the field."</p>
+                    
+                    <p>Ticket sales have broken records, with the venue selling out within minutes of tickets going on sale. Fans from across the country are expected to attend what many are calling the game of the decade.</p>
+                    
+                    <p>Both teams have overcome significant challenges this season, including key player injuries and coaching changes, making their journey to the finals even more remarkable.</p>
+                `
+            },
+            'sports-2': {
+                category: 'SPORTS',
+                title: 'Olympic Training Facilities Upgraded',
+                author: 'Marcus Rodriguez',
+                date: '7 hours ago',
+                content: `
+                    <p>Athletes are benefiting from state-of-the-art training technology as Olympic facilities receive major upgrades ahead of the upcoming games.</p>
+                    
+                    <p>The $50 million investment includes advanced biomechanical analysis systems, climate-controlled training environments, and cutting-edge recovery facilities.</p>
+                    
+                    <p>"These improvements give our athletes every possible advantage," said Olympic Training Director Sarah Kim. "We're seeing measurable improvements in performance metrics across all sports."</p>
+                    
+                    <p>The upgraded facilities are already hosting international training camps, attracting athletes from around the world.</p>
+                `
+            },
+            'sports-3': {
+                category: 'SPORTS',
+                title: 'Record-Breaking Performance at Track Meet',
+                author: 'Mike Johnson',
+                date: '5 hours ago',
+                content: `
+                    <p>A young athlete has shattered a long-standing regional record at yesterday's track and field championship, marking a historic moment in local sports.</p>
+                    
+                    <p>The 18-year-old sprinter completed the 400-meter dash in 44.23 seconds, breaking a record that had stood for over two decades.</p>
+                    
+                    <p>"I've been training for this moment my entire life," said the record-holder. "To break such a prestigious record feels incredible."</p>
+                    
+                    <p>College scouts from across the country have already expressed interest in recruiting the talented athlete.</p>
+                `
+            },
+            'sports-4': {
+                category: 'SPORTS',
+                title: 'Professional League Expansion Announced',
+                author: 'Jessica Torres',
+                date: '7 hours ago',
+                content: `
+                    <p>The professional league has announced plans to expand with two new teams joining next season, marking the largest expansion in the league's history.</p>
+                    
+                    <p>The new franchises will be located in rapidly growing metropolitan areas, bringing professional sports to millions of new fans.</p>
+                    
+                    <p>"This expansion reflects the incredible growth and popularity of our sport," said League Commissioner David Park. "We're excited to welcome new communities into our league family."</p>
+                    
+                    <p>Team selection and player drafts are scheduled to begin in the coming months.</p>
+                `
+            },
+            'sports-5': {
+                category: 'SPORTS',
+                title: 'Sports Medicine Breakthrough Announced',
+                author: 'Dr. Amanda Foster',
+                date: '9 hours ago',
+                content: `
+                    <p>A revolutionary sports medicine breakthrough has been announced that could significantly reduce recovery time for common athletic injuries.</p>
+                    
+                    <p>The new treatment protocol combines advanced physical therapy techniques with cutting-edge regenerative medicine to accelerate healing.</p>
+                    
+                    <p>"This could change how we approach sports injuries," said lead researcher Dr. Amanda Foster. "Athletes may be able to return to competition weeks earlier than with traditional treatments."</p>
+                    
+                    <p>Clinical trials have shown promising results, with the treatment expected to be widely available within the next year.</p>
+                `
+            },
+            'sports-6': {
+                category: 'SPORTS',
+                title: 'Youth Sports Program Receives Major Funding',
+                author: 'Carlos Rivera',
+                date: '11 hours ago',
+                content: `
+                    <p>A community youth sports program has received major funding that will expand access to athletic programs for thousands of young people.</p>
+                    
+                    <p>The $5 million grant will fund new equipment, facility improvements, and scholarships for low-income families to participate in organized sports.</p>
+                    
+                    <p>"Sports teach valuable life lessons about teamwork, discipline, and perseverance," said Program Director Maria Santos. "This funding ensures no child is left out due to financial barriers."</p>
+                    
+                    <p>Registration for expanded programs begins next month, with activities starting in the fall season.</p>
+                `
+            },
+            // Entertainment Articles (6 total)
+            'entertainment-1': {
+                category: 'ENTERTAINMENT',
+                title: 'Film Festival Announces Award Winners',
+                author: 'Emma Davis',
+                date: '3 hours ago',
+                content: `
+                    <p>Independent films took center stage at this year's prestigious film festival, with groundbreaking storytelling and innovative cinematography earning top honors.</p>
+                    
+                    <p>The festival, now in its 25th year, showcased over 200 films from 45 countries, highlighting diverse voices and emerging talent in the industry.</p>
+                    
+                    <p>"This year's selections represent the future of cinema," said Festival Director Robert Chen. "We're seeing bold new approaches to storytelling that challenge and inspire audiences."</p>
+                    
+                    <p>The winning films will receive distribution deals and funding for future projects, providing crucial support for independent filmmakers.</p>
+                `
+            },
+            'entertainment-2': {
+                category: 'ENTERTAINMENT',
+                title: 'Streaming Platform Launches New Series',
+                author: 'David Park',
+                date: '4 hours ago',
+                content: `
+                    <p>A major streaming platform has expanded its original content library with a highly anticipated drama series that explores contemporary social issues through compelling character narratives.</p>
+                    
+                    <p>The series, featuring an ensemble cast of both established and emerging actors, has already garnered critical acclaim for its authentic portrayal of modern challenges.</p>
+                    
+                    <p>"We're committed to telling stories that resonate with our diverse global audience," said Content Director Lisa Martinez. "This series represents our continued investment in meaningful entertainment."</p>
+                    
+                    <p>Early viewer response has been overwhelmingly positive, with the series trending on social media platforms worldwide.</p>
+                `
+            },
+            'entertainment-3': {
+                category: 'ENTERTAINMENT',
+                title: 'Music Industry Embraces Virtual Concerts',
+                author: 'Rachel Green',
+                date: '4 hours ago',
+                content: `
+                    <p>The music industry has fully embraced virtual concert technology, with major artists now regularly performing in immersive digital venues.</p>
+                    
+                    <p>These virtual performances allow fans from around the world to attend concerts together in shared digital spaces, creating new possibilities for musical experiences.</p>
+                    
+                    <p>"Virtual concerts have opened up incredible creative possibilities," said music producer Alex Chen. "Artists can create experiences that would be impossible in physical venues."</p>
+                    
+                    <p>Ticket sales for virtual concerts have exceeded expectations, with some events attracting over 100,000 simultaneous viewers.</p>
+                `
+            },
+            'entertainment-4': {
+                category: 'ENTERTAINMENT',
+                title: 'Theater Season Opens with Acclaimed Production',
+                author: 'William Shakespeare Jr.',
+                date: '6 hours ago',
+                content: `
+                    <p>The new theater season has opened with a critically acclaimed production that offers a fresh, modern interpretation of a beloved classic play.</p>
+                    
+                    <p>The innovative staging combines traditional theatrical elements with contemporary technology to create a unique audience experience.</p>
+                    
+                    <p>"We wanted to honor the original while making it relevant for today's audiences," said Director Maria Gonzalez. "The response has been overwhelmingly positive."</p>
+                    
+                    <p>Tickets for the limited run are selling quickly, with additional performances being considered due to high demand.</p>
+                `
+            },
+            'entertainment-5': {
+                category: 'ENTERTAINMENT',
+                title: 'Celebrity Chef Opens Innovative Restaurant',
+                author: 'Gordon Foodie',
+                date: '8 hours ago',
+                content: `
+                    <p>A renowned celebrity chef has opened an innovative restaurant featuring a unique dining concept that's already attracting food enthusiasts from across the region.</p>
+                    
+                    <p>The restaurant combines molecular gastronomy with traditional cooking techniques, creating dishes that are both visually stunning and delicious.</p>
+                    
+                    <p>"We're pushing the boundaries of what dining can be," said Chef Isabella Martinez. "Every dish tells a story and creates an emotional connection with our guests."</p>
+                    
+                    <p>Reservations are booking months in advance, with food critics praising the restaurant's creativity and execution.</p>
+                `
+            },
+            'entertainment-6': {
+                category: 'ENTERTAINMENT',
+                title: 'Art Exhibition Breaks Attendance Records',
+                author: 'Vincent Brush',
+                date: '10 hours ago',
+                content: `
+                    <p>A contemporary art exhibition at the city's premier museum has broken attendance records, drawing enthusiastic crowds and critical acclaim.</p>
+                    
+                    <p>The exhibition features works from emerging artists alongside established masters, creating a dialogue between different generations of artistic expression.</p>
+                    
+                    <p>"Art has the power to bring people together and inspire new perspectives," said Museum Director Dr. Patricia Lee. "This exhibition perfectly demonstrates that power."</p>
+                    
+                    <p>The exhibition has been extended due to popular demand and will run through the end of the year.</p>
+                `
+            },
+            // Business Articles (6 total)
+            'business-1': {
+                category: 'BUSINESS',
+                title: 'Stock Market Reaches Record Highs',
+                author: 'Financial Reporter',
+                date: '4 hours ago',
+                content: `
+                    <p>Major stock indices have reached unprecedented levels as investor confidence continues to grow amid positive economic indicators.</p>
+                    
+                    <p>The surge is attributed to strong corporate earnings reports and optimistic forecasts for continued economic growth.</p>
+                    
+                    <p>"We're seeing broad-based strength across multiple sectors," said market analyst Jennifer Walsh. "This reflects underlying economic fundamentals."</p>
+                    
+                    <p>Technology and healthcare stocks led the gains, with several companies posting record quarterly results.</p>
+                `
+            },
+            'business-2': {
+                category: 'BUSINESS',
+                title: 'Major Corporate Merger Announced',
+                author: 'Business Desk',
+                date: '6 hours ago',
+                content: `
+                    <p>Two industry leaders have announced a strategic merger that will create one of the largest companies in their sector.</p>
+                    
+                    <p>The deal, valued at $15 billion, is expected to generate significant synergies and cost savings for both organizations.</p>
+                    
+                    <p>"This merger positions us for continued growth and innovation," said CEO Michael Chen. "Together, we can better serve our customers and shareholders."</p>
+                    
+                    <p>Regulatory approval is expected within the next six months, with integration beginning immediately thereafter.</p>
+                `
+            },
+            'business-3': {
+                category: 'BUSINESS',
+                title: 'Startup Funding Reaches New Heights',
+                author: 'Venture Capital Reporter',
+                date: '5 hours ago',
+                content: `
+                    <p>Venture capital investment in startup companies has reached record levels, with innovative technologies attracting significant funding.</p>
+                    
+                    <p>Artificial intelligence and clean energy startups are leading the funding surge, receiving billions in investment capital.</p>
+                    
+                    <p>"We're seeing unprecedented interest in transformative technologies," said VC partner Sarah Kim. "Investors recognize the potential for significant returns."</p>
+                    
+                    <p>The funding boom is expected to accelerate innovation and job creation across multiple industries.</p>
+                `
+            },
+            'business-4': {
+                category: 'BUSINESS',
+                title: 'Economic Growth Projections Revised Upward',
+                author: 'Economic Analyst',
+                date: '7 hours ago',
+                content: `
+                    <p>Leading economists have revised their growth projections upward following stronger-than-expected economic performance.</p>
+                    
+                    <p>GDP growth is now expected to exceed 3% annually, driven by consumer spending and business investment.</p>
+                    
+                    <p>"The economic fundamentals remain strong," said chief economist Dr. Robert Martinez. "We're seeing sustained growth across key sectors."</p>
+                    
+                    <p>Employment levels continue to improve, with unemployment reaching multi-year lows.</p>
+                `
+            },
+            'business-5': {
+                category: 'BUSINESS',
+                title: 'Cryptocurrency Market Shows Stability',
+                author: 'Crypto Reporter',
+                date: '8 hours ago',
+                content: `
+                    <p>The cryptocurrency market has shown increased stability as institutional adoption continues to grow.</p>
+                    
+                    <p>Major financial institutions are now offering cryptocurrency services to their clients, legitimizing the digital asset class.</p>
+                    
+                    <p>"We're seeing maturation in the crypto market," said blockchain analyst Lisa Park. "Institutional involvement brings stability and credibility."</p>
+                    
+                    <p>Regulatory clarity has also contributed to increased confidence among investors and businesses.</p>
+                `
+            },
+            'business-6': {
+                category: 'BUSINESS',
+                title: 'Supply Chain Innovations Reduce Costs',
+                author: 'Supply Chain Expert',
+                date: '9 hours ago',
+                content: `
+                    <p>Companies are implementing innovative supply chain technologies that significantly reduce costs and improve efficiency.</p>
+                    
+                    <p>Artificial intelligence and automation are streamlining logistics operations and reducing delivery times.</p>
+                    
+                    <p>"These innovations are transforming how we think about supply chains," said logistics director Amanda Foster. "The cost savings are substantial."</p>
+                    
+                    <p>Customers are benefiting from faster deliveries and lower prices as companies pass on the savings.</p>
+                `
+            },
+            // Health Articles (6 total)
+            'health-1': {
+                category: 'HEALTH',
+                title: 'Breakthrough Cancer Treatment Shows Promise',
+                author: 'Medical Reporter',
+                date: '3 hours ago',
+                content: `
+                    <p>A revolutionary cancer treatment has shown remarkable success in clinical trials, offering new hope for patients with advanced disease.</p>
+                    
+                    <p>The immunotherapy approach harnesses the body's own immune system to fight cancer cells more effectively than traditional treatments.</p>
+                    
+                    <p>"These results are truly encouraging," said oncologist Dr. Maria Rodriguez. "We're seeing response rates that exceed our expectations."</p>
+                    
+                    <p>The treatment is expected to receive regulatory approval within the next year, making it available to patients worldwide.</p>
+                `
+            },
+            'health-2': {
+                category: 'HEALTH',
+                title: 'Mental Health Awareness Campaign Launched',
+                author: 'Health Correspondent',
+                date: '5 hours ago',
+                content: `
+                    <p>A comprehensive mental health awareness campaign has been launched to reduce stigma and improve access to mental healthcare services.</p>
+                    
+                    <p>The initiative includes educational programs, support groups, and expanded telehealth services for mental health treatment.</p>
+                    
+                    <p>"Mental health is just as important as physical health," said campaign director Dr. Jennifer Walsh. "We need to break down barriers to treatment."</p>
+                    
+                    <p>The campaign aims to reach millions of people and connect them with appropriate mental health resources.</p>
+                `
+            },
+            'health-3': {
+                category: 'HEALTH',
+                title: 'Nutrition Study Reveals Surprising Benefits',
+                author: 'Nutrition Scientist',
+                date: '6 hours ago',
+                content: `
+                    <p>A large-scale nutrition study has revealed surprising health benefits from foods previously thought to be less beneficial.</p>
+                    
+                    <p>The research followed thousands of participants over a decade, tracking their dietary habits and health outcomes.</p>
+                    
+                    <p>"These findings challenge some conventional wisdom about nutrition," said lead researcher Dr. Sarah Kim. "Diet is more complex than we previously understood."</p>
+                    
+                    <p>The study's results are expected to influence dietary guidelines and recommendations for healthy eating.</p>
+                `
+            },
+            'health-4': {
+                category: 'HEALTH',
+                title: 'Vaccine Development Accelerates',
+                author: 'Vaccine Researcher',
+                date: '7 hours ago',
+                content: `
+                    <p>Scientists have accelerated development of vaccines for emerging infectious diseases using innovative research techniques.</p>
+                    
+                    <p>The new approach reduces development time from years to months while maintaining safety and efficacy standards.</p>
+                    
+                    <p>"This represents a paradigm shift in vaccine development," said immunologist Dr. Michael Chen. "We can respond much more quickly to health threats."</p>
+                    
+                    <p>The technology is being applied to several vaccine candidates currently in development.</p>
+                `
+            },
+            'health-5': {
+                category: 'HEALTH',
+                title: 'Exercise Guidelines Updated for Seniors',
+                author: 'Geriatric Specialist',
+                date: '8 hours ago',
+                content: `
+                    <p>New exercise guidelines for seniors emphasize the importance of regular physical activity in maintaining health and independence.</p>
+                    
+                    <p>The updated recommendations include specific exercises for balance, strength, and cardiovascular health tailored to older adults.</p>
+                    
+                    <p>"Exercise is medicine for seniors," said geriatrician Dr. Lisa Park. "Regular activity can prevent falls and maintain cognitive function."</p>
+                    
+                    <p>Community programs are being developed to help seniors implement these exercise recommendations safely.</p>
+                `
+            },
+            'health-6': {
+                category: 'HEALTH',
+                title: 'Telemedicine Adoption Continues to Grow',
+                author: 'Digital Health Reporter',
+                date: '10 hours ago',
+                content: `
+                    <p>Telemedicine adoption continues to expand as patients and healthcare providers recognize its benefits for routine care.</p>
+                    
+                    <p>Remote consultations have improved access to healthcare, particularly for patients in rural or underserved areas.</p>
+                    
+                    <p>"Telemedicine has transformed how we deliver care," said digital health director Dr. Amanda Foster. "Patients appreciate the convenience and accessibility."</p>
+                    
+                    <p>Technology improvements continue to enhance the quality and effectiveness of remote healthcare delivery.</p>
+                `
+            },
+            // Technology Articles (6 total)
+            'tech-1': {
+                category: 'TECHNOLOGY',
+                title: 'AI Breakthrough in Medical Diagnosis',
+                author: 'Dr. Lisa Park',
+                date: '8 hours ago',
+                content: `
+                    <p>A revolutionary artificial intelligence system has achieved unprecedented accuracy in medical diagnosis, potentially transforming healthcare delivery and patient outcomes worldwide.</p>
+                    
+                    <p>The AI system, developed by a team of researchers at leading medical institutions, demonstrated 97% accuracy in diagnosing complex conditions that traditionally require extensive testing and specialist consultation.</p>
+                    
+                    <p>"This represents a fundamental shift in how we approach medical diagnosis," explained Dr. Robert Kim, the project's lead researcher. "The AI can identify patterns and correlations that might take human doctors much longer to recognize."</p>
+                    
+                    <p>Clinical trials involving over 10,000 patients showed that the AI system could reduce diagnosis time from weeks to hours while maintaining exceptional accuracy rates across a wide range of medical conditions.</p>
+                    
+                    <p>The technology is expected to be particularly valuable in underserved areas where access to specialist medical care is limited, potentially democratizing high-quality healthcare globally.</p>
+                `
+            },
+            'tech-2': {
+                category: 'TECHNOLOGY',
+                title: 'Cybersecurity Measures Enhanced',
+                author: 'Kevin Zhang',
+                date: '9 hours ago',
+                content: `
+                    <p>New cybersecurity protocols have been implemented to protect user data from emerging digital threats, representing a significant advancement in online security measures.</p>
+                    
+                    <p>The enhanced security framework includes multi-factor authentication, advanced encryption standards, and real-time threat detection systems.</p>
+                    
+                    <p>"Cybersecurity is an ongoing battle that requires constant innovation," said Security Director Amanda Foster. "These new measures provide robust protection against evolving threats."</p>
+                    
+                    <p>The implementation affects millions of users worldwide and sets new industry standards for data protection and privacy.</p>
+                `
+            },
+            'tech-3': {
+                category: 'TECHNOLOGY',
+                title: 'Quantum Computing Milestone Achieved',
+                author: 'Dr. Alan Quantum',
+                date: '3 hours ago',
+                content: `
+                    <p>Researchers have achieved a significant quantum computing milestone, demonstrating practical quantum advantage in solving complex computational problems.</p>
+                    
+                    <p>The breakthrough could accelerate development in fields ranging from drug discovery to financial modeling and climate prediction.</p>
+                    
+                    <p>"This represents a turning point in quantum computing," said lead researcher Dr. Sarah Quantum. "We're moving from theoretical possibility to practical application."</p>
+                    
+                    <p>Commercial applications are expected within the next five years, with several tech companies already investing in quantum computing infrastructure.</p>
+                `
+            },
+            'tech-4': {
+                category: 'TECHNOLOGY',
+                title: 'Green Technology Investment Surges',
+                author: 'Emma Greentech',
+                date: '5 hours ago',
+                content: `
+                    <p>Investment in green technology solutions has reached record levels, with venture capital funding for clean energy startups exceeding all previous years combined.</p>
+                    
+                    <p>The surge in funding is driving innovation in solar energy, battery storage, and carbon capture technologies.</p>
+                    
+                    <p>"Investors are recognizing that green technology isn't just good for the planet – it's good business," said venture capitalist John Green. "The returns are compelling."</p>
+                    
+                    <p>This investment boom is expected to accelerate the transition to renewable energy and create thousands of new jobs in the green technology sector.</p>
+                `
+            },
+            'tech-5': {
+                category: 'TECHNOLOGY',
+                title: 'Social Media Platform Updates Privacy Controls',
+                author: 'Privacy Expert',
+                date: '7 hours ago',
+                content: `
+                    <p>A major social media platform has rolled out enhanced privacy controls, giving users unprecedented control over their personal data and online presence.</p>
+                    
+                    <p>The new features include granular privacy settings, data portability options, and transparent reporting on how user information is used.</p>
+                    
+                    <p>"User privacy is fundamental to building trust online," said Privacy Officer Lisa Data. "These updates put users in complete control of their digital footprint."</p>
+                    
+                    <p>The changes come in response to growing user demand for greater transparency and control over personal information.</p>
+                `
+            },
+            'tech-6': {
+                category: 'TECHNOLOGY',
+                title: 'Autonomous Vehicle Testing Expands Nationwide',
+                author: 'Auto Tech Reporter',
+                date: '9 hours ago',
+                content: `
+                    <p>Autonomous vehicle testing has expanded to additional metropolitan areas, bringing self-driving car technology closer to widespread commercial deployment.</p>
+                    
+                    <p>The expanded testing program includes diverse driving conditions and traffic patterns to ensure the technology works safely in all environments.</p>
+                    
+                    <p>"We're making steady progress toward fully autonomous vehicles," said Testing Director Mark Auto. "Each mile driven teaches us something new about improving safety and reliability."</p>
+                    
+                    <p>Commercial deployment of autonomous vehicles is expected to begin in limited markets within the next two years.</p>
+                `
+            }
+        };
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            showHomepage();
+        });
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        function showHomepage() {
+            document.getElementById('homepage-content').classList.remove('hidden');
+            document.getElementById('article-content').classList.add('hidden');
+            document.getElementById('category-content').classList.add('hidden');
+            document.getElementById('admin-content').classList.add('hidden');
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('#main-nav a');
+            navLinks.forEach(link => {
+                link.classList.remove('text-news-blue', 'font-semibold');
+                link.classList.add('text-news-gray');
+            });
+            navLinks[0].classList.add('text-news-blue', 'font-semibold');
+            navLinks[0].classList.remove('text-news-gray');
+        }
+
+        function showAdmin() {
+            document.getElementById('homepage-content').classList.add('hidden');
+            document.getElementById('article-content').classList.add('hidden');
+            document.getElementById('category-content').classList.add('hidden');
+            document.getElementById('admin-content').classList.remove('hidden');
+            
+            // Load current breaking news into the editor
+            document.getElementById('breaking-news-input').value = currentBreakingNews;
+            
+            // Show politics tab by default
+            showAdminCategory('politics');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function updateBreakingNews(event) {
+            event.preventDefault();
+            
+            const newBreakingNews = document.getElementById('breaking-news-input').value.trim();
+            if (!newBreakingNews) {
+                alert('Please enter breaking news text');
+                return;
+            }
+            
+            // Update the breaking news
+            currentBreakingNews = newBreakingNews;
+            
+            // Update the breaking news banner on the page
+            const breakingNewsElement = document.querySelector('.breaking-news-scroll span');
+            if (breakingNewsElement) {
+                breakingNewsElement.textContent = currentBreakingNews;
+            }
+            
+            alert('Breaking news updated successfully!');
+        }
+
+        function resetBreakingNews() {
+            const defaultNews = "Major climate summit reaches historic agreement • Tech stocks surge after AI breakthrough • Election results show surprising turnout • Global markets respond to economic policy changes";
+            document.getElementById('breaking-news-input').value = defaultNews;
+            currentBreakingNews = defaultNews;
+            
+            // Update the breaking news banner
+            const breakingNewsElement = document.querySelector('.breaking-news-scroll span');
+            if (breakingNewsElement) {
+                breakingNewsElement.textContent = currentBreakingNews;
+            }
+            
+            alert('Breaking news reset to default');
+        }
+
+        function showAdminCategory(category) {
+            // Update selected category
+            document.getElementById('selected-category').value = category;
+            
+            // Update tab styling
+            const tabs = document.querySelectorAll('.admin-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('border-news-blue', 'text-news-blue');
+                tab.classList.add('border-transparent', 'text-news-gray');
+            });
+            
+            const activeTab = document.querySelector(`[data-category="${category}"]`);
+            if (activeTab) {
+                activeTab.classList.remove('border-transparent', 'text-news-gray');
+                activeTab.classList.add('border-news-blue', 'text-news-blue');
+            }
+            
+            // Update articles list
+            updateAdminArticlesList(category);
+        }
+
+        function updateAdminArticlesList(category) {
+            const sampleContainer = document.getElementById('sample-articles-list');
+            const userContainer = document.getElementById('user-articles-list');
+            const categoryArticles = userArticles[category] || [];
+            
+            // Get sample articles for this category
+            const sampleArticleIds = getSampleArticleIds(category);
+            
+            // Populate sample articles
+            sampleContainer.innerHTML = sampleArticleIds.map(articleId => {
+                const article = articles[articleId];
+                if (!article) return '';
+                
+                return `
+                    <div class="border border-blue-100 bg-blue-50 rounded-lg p-4 cursor-pointer hover:bg-blue-100 transition-colors" onclick="editSampleArticle('${articleId}')">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h5 class="font-medium text-gray-900 mb-1">${article.title}</h5>
+                                <p class="text-sm text-gray-600">By ${article.author}</p>
+                                <span class="inline-block mt-2 px-2 py-1 bg-blue-200 text-blue-800 text-xs rounded">Sample Article</span>
+                            </div>
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Populate user articles
+            if (categoryArticles.length === 0) {
+                userContainer.innerHTML = `
+                    <div class="text-center py-8 text-news-gray">
+                        <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p class="text-lg">No articles in ${category.charAt(0).toUpperCase() + category.slice(1)} yet</p>
+                        <p class="text-sm">Add your first article using the form above or edit a sample article</p>
+                    </div>
+                `;
+            } else {
+                userContainer.innerHTML = categoryArticles.map((article, index) => `
+                    <div class="border border-gray-200 rounded-lg p-4 mb-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900 mb-2">${article.title}</h4>
+                                <p class="text-sm text-news-gray mb-2">By ${article.author}</p>
+                                <p class="text-sm text-news-gray">${article.summary}</p>
+                                ${article.imageUrl ? `<img src="${article.imageUrl}" class="w-24 h-16 object-cover rounded mt-2" alt="Article image">` : ''}
+                            </div>
+                            <div class="flex space-x-2 ml-4">
+                                <button onclick="editUserArticle('${category}', ${index})" class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue-200">Edit</button>
+                                <button onclick="deleteArticle('${category}', ${index})" class="px-3 py-1 text-sm bg-red-100 text-red-700 rounded hover:bg-red-200">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function getSampleArticleIds(category) {
+            const sampleIds = {
+                'politics': ['politics-1', 'politics-2', 'politics-3', 'politics-4', 'politics-5', 'politics-6'],
+                'sports': ['sports-1', 'sports-2', 'sports-3', 'sports-4', 'sports-5', 'sports-6'],
+                'entertainment': ['entertainment-1', 'entertainment-2', 'entertainment-3', 'entertainment-4', 'entertainment-5', 'entertainment-6'],
+                'tech': ['tech-1', 'tech-2', 'tech-3', 'tech-4', 'tech-5', 'tech-6'],
+                'business': ['business-1', 'business-2', 'business-3', 'business-4', 'business-5', 'business-6'],
+                'health': ['health-1', 'health-2', 'health-3', 'health-4', 'health-5', 'health-6']
+            };
+            return sampleIds[category] || [];
+        }
+
+        function addArticle(event) {
+            event.preventDefault();
+            
+            const category = document.getElementById('selected-category').value;
+            const title = document.getElementById('article-title-input').value.trim();
+            const author = document.getElementById('article-author-input').value.trim();
+            const summary = document.getElementById('article-summary-input').value.trim();
+            const content = document.getElementById('article-content-input').value.trim();
+            const fileInput = document.getElementById('article-image-input');
+            
+            if (!title || !author || !summary || !content) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Handle image
+            let imageUrl = null;
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageUrl = e.target.result;
+                    saveArticle(category, title, author, summary, content, imageUrl);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                saveArticle(category, title, author, summary, content, imageUrl);
+            }
+        }
+
+        function saveArticle(category, title, author, summary, content, imageUrl) {
+            if (editingArticle) {
+                // Update existing article
+                const updatedArticle = {
+                    ...editingArticle.originalArticle,
+                    title,
+                    author,
+                    summary,
+                    content: content.split('\n').map(p => p.trim()).filter(p => p).map(p => `<p>${p}</p>`).join('\n'),
+                    imageUrl: imageUrl,
+                    date: editingArticle.originalArticle.date + ' (edited)'
+                };
+                
+                if (editingArticle.index === -1) {
+                    // This is a sample article being edited - convert to user article
+                    const newUserArticle = {
+                        ...updatedArticle,
+                        id: `user-${category}-${Date.now()}` // Give it a new user ID
+                    };
+                    
+                    // Add to user articles
+                    userArticles[editingArticle.category].push(newUserArticle);
+                    
+                    // Update in main articles object with new ID
+                    articles[newUserArticle.id] = newUserArticle;
+                    
+                    alert(`Sample article "${title}" has been copied and updated as your own article!`);
+                } else {
+                    // This is a user article being edited
+                    // Update in user articles array
+                    userArticles[editingArticle.category][editingArticle.index] = updatedArticle;
+                    
+                    // Update in main articles object
+                    articles[updatedArticle.id] = updatedArticle;
+                    
+                    alert(`Article "${title}" has been updated successfully!`);
+                }
+                
+                // Clear editing state
+                editingArticle = null;
+                updateFormForEditing(false);
+            } else {
+                // Create new article
+                const newArticle = {
+                    id: `user-${category}-${Date.now()}`,
+                    title,
+                    author,
+                    summary,
+                    content: content.split('\n').map(p => p.trim()).filter(p => p).map(p => `<p>${p}</p>`).join('\n'),
+                    imageUrl: imageUrl,
+                    date: 'Just now',
+                    category: category.toUpperCase()
+                };
+                
+                // Add to user articles
+                userArticles[category].push(newArticle);
+                
+                // Add to main articles object for viewing
+                articles[newArticle.id] = newArticle;
+                
+                // Show success message
+                alert(`Article "${title}" has been added successfully!`);
+            }
+            
+            // Clear form
+            clearForm();
+            
+            // Update articles list
+            updateAdminArticlesList(category);
+        }
+
+        let editingArticle = null;
+
+        function editUserArticle(category, index) {
+            const article = userArticles[category][index];
+            if (!article) return;
+            
+            // Store editing state
+            editingArticle = { category, index, originalArticle: { ...article } };
+            
+            // Fill form with article data
+            document.getElementById('article-title-input').value = article.title;
+            document.getElementById('article-author-input').value = article.author;
+            document.getElementById('article-summary-input').value = article.summary;
+            document.getElementById('article-content-input').value = article.content.replace(/<p>/g, '').replace(/<\/p>/g, '\n').trim();
+            
+            // Clear file input (can't set file input value)
+            document.getElementById('article-image-input').value = '';
+            
+            // Show image preview if exists
+            if (article.imageUrl) {
+                const preview = document.getElementById('image-preview');
+                const previewImg = document.getElementById('preview-img');
+                previewImg.src = article.imageUrl;
+                preview.classList.remove('hidden');
+            }
+            
+            // Update form UI for editing mode
+            updateFormForEditing(true);
+            
+            // Scroll to form
+            document.getElementById('add-article-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function editSampleArticle(articleId) {
+            const article = articles[articleId];
+            if (!article) return;
+            
+            // Find which category this article belongs to
+            let targetCategory = 'politics';
+            if (articleId.includes('sports')) targetCategory = 'sports';
+            else if (articleId.includes('entertainment')) targetCategory = 'entertainment';
+            else if (articleId.includes('tech')) targetCategory = 'tech';
+            else if (articleId.includes('business')) targetCategory = 'business';
+            else if (articleId.includes('health')) targetCategory = 'health';
+            
+            // Switch to admin panel and correct category
+            showAdmin();
+            showAdminCategory(targetCategory);
+            
+            // Extract content from HTML
+            const contentText = article.content.replace(/<p>/g, '').replace(/<\/p>/g, '\n').replace(/\n\s*\n/g, '\n').trim();
+            
+            // Store editing state for sample article
+            editingArticle = { 
+                category: targetCategory, 
+                index: -1, // -1 indicates it's a sample article
+                originalArticle: { ...article },
+                sampleArticleId: articleId
+            };
+            
+            // Fill form with article data
+            document.getElementById('article-title-input').value = article.title;
+            document.getElementById('article-author-input').value = article.author || 'News Staff';
+            document.getElementById('article-summary-input').value = getSampleSummary(articleId);
+            document.getElementById('article-content-input').value = contentText;
+            document.getElementById('article-image-input').value = '';
+            
+            // Clear image preview
+            document.getElementById('image-preview').classList.add('hidden');
+            
+            // Update form UI for editing mode
+            updateFormForEditing(true);
+            
+            // Scroll to form
+            document.getElementById('add-article-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getSampleSummary(articleId) {
+            const summaries = {
+                'politics-1': 'Bipartisan support leads to historic investment in national infrastructure.',
+                'politics-2': 'New protocols implemented to ensure voting integrity nationwide.',
+                'politics-3': 'Budget Committee examines government spending across key sectors.',
+                'politics-4': 'New partnership promises economic benefits for both nations.',
+                'politics-5': 'Comprehensive changes aim to improve healthcare access and affordability.',
+                'politics-6': 'Major investment in schools and educational technology announced.',
+                'sports-1': 'Two powerhouse teams prepare for the ultimate showdown.',
+                'sports-2': 'Athletes benefit from state-of-the-art training technology.',
+                'sports-3': 'Young athlete shatters long-standing regional record.',
+                'sports-4': 'Two new teams to join the league next season.',
+                'sports-5': 'New treatment reduces recovery time for common injuries.',
+                'sports-6': 'Community initiative expands access to athletic programs.',
+                'entertainment-1': 'Independent films take center stage at prestigious event.',
+                'entertainment-2': 'Original content expands with highly anticipated drama series.',
+                'entertainment-3': 'Virtual concerts become mainstream entertainment option.',
+                'entertainment-4': 'Classic play receives modern interpretation to critical acclaim.',
+                'entertainment-5': 'Innovative cuisine concept debuts in downtown location.',
+                'entertainment-6': 'Museum showcases contemporary works to enthusiastic crowds.',
+                'tech-1': 'Machine learning technology improves diagnostic accuracy rates.',
+                'tech-2': 'New protocols protect user data from emerging threats.',
+                'tech-3': 'Research team demonstrates practical quantum advantage.',
+                'tech-4': 'Clean energy solutions attract record venture capital funding.',
+                'tech-5': 'Enhanced user controls give greater data protection options.',
+                'tech-6': 'Self-driving cars begin trials in additional metropolitan areas.',
+                'business-1': 'Investor confidence drives market surge to unprecedented levels.',
+                'business-2': '$15 billion deal creates industry leader through strategic merger.',
+                'business-3': 'Venture capital funding reaches record levels for innovative startups.',
+                'business-4': 'Economic growth projections revised upward following strong performance.',
+                'business-5': 'Cryptocurrency market shows increased stability with institutional adoption.',
+                'business-6': 'Supply chain innovations reduce costs and improve delivery efficiency.',
+                'health-1': 'Revolutionary immunotherapy treatment shows remarkable success in trials.',
+                'health-2': 'Comprehensive initiative aims to reduce mental health stigma nationwide.',
+                'health-3': 'Large-scale study reveals surprising benefits from previously overlooked foods.',
+                'health-4': 'Scientists accelerate vaccine development using innovative research techniques.',
+                'health-5': 'Updated exercise recommendations help seniors maintain health and independence.',
+                'health-6': 'Remote healthcare delivery continues expanding with improved technology.',
+                'featured-story': 'Scientists worldwide are reporting breakthrough results from new carbon capture technology that could transform environmental protection efforts...'
+            };
+            return summaries[articleId] || 'Breaking news story with important updates.';
+        }
+
+        function updateFormForEditing(isEditing) {
+            const formTitle = document.querySelector('#admin-content h3');
+            const submitButton = document.querySelector('#add-article-form button[type="submit"]');
+            const cancelButton = document.getElementById('cancel-edit-btn');
+            
+            if (isEditing) {
+                formTitle.textContent = 'Edit Article';
+                submitButton.textContent = 'Update Article';
+                submitButton.className = 'px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700';
+                
+                // Show cancel button
+                if (!cancelButton) {
+                    const cancelBtn = document.createElement('button');
+                    cancelBtn.type = 'button';
+                    cancelBtn.id = 'cancel-edit-btn';
+                    cancelBtn.className = 'px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50';
+                    cancelBtn.textContent = 'Cancel Edit';
+                    cancelBtn.onclick = cancelEdit;
+                    
+                    const buttonContainer = submitButton.parentElement;
+                    buttonContainer.insertBefore(cancelBtn, submitButton);
+                }
+            } else {
+                formTitle.textContent = 'Add New Article';
+                submitButton.textContent = 'Add Article';
+                submitButton.className = 'px-6 py-2 bg-news-blue text-white rounded-md hover:bg-news-light-blue';
+                
+                // Remove cancel button
+                if (cancelButton) {
+                    cancelButton.remove();
+                }
+            }
+        }
+
+        function cancelEdit() {
+            editingArticle = null;
+            clearForm();
+            updateFormForEditing(false);
+        }
+
+        function deleteArticle(category, index, showConfirm = true) {
+            if (showConfirm && !confirm('Are you sure you want to delete this article?')) {
+                return;
+            }
+            
+            const article = userArticles[category][index];
+            if (article) {
+                // Remove from main articles object
+                delete articles[article.id];
+                
+                // Remove from user articles
+                userArticles[category].splice(index, 1);
+                
+                // Update articles list
+                updateAdminArticlesList(category);
+                
+                if (showConfirm) {
+                    alert('Article deleted successfully');
+                }
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('add-article-form').reset();
+            document.getElementById('image-preview').classList.add('hidden');
+            
+            // Reset editing state if clearing during edit
+            if (editingArticle) {
+                editingArticle = null;
+                updateFormForEditing(false);
+            }
+        }
+
+        function previewImage() {
+            const fileInput = document.getElementById('article-image-input');
+            const preview = document.getElementById('image-preview');
+            const previewImg = document.getElementById('preview-img');
+            
+            if (fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                
+                // Check if it's an image
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select an image file');
+                    fileInput.value = '';
+                    preview.classList.add('hidden');
+                    return;
+                }
+                
+                // Check file size (limit to 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Image file is too large. Please select an image smaller than 5MB');
+                    fileInput.value = '';
+                    preview.classList.add('hidden');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.classList.add('hidden');
+            }
+        }
+
+        function clearImage() {
+            const fileInput = document.getElementById('article-image-input');
+            const preview = document.getElementById('image-preview');
+            
+            fileInput.value = '';
+            preview.classList.add('hidden');
+        }
+
+        let currentArticleId = null;
+
+        function showArticle(articleId) {
+            const article = articles[articleId];
+            if (!article) return;
+
+            currentArticleId = articleId;
+
+            document.getElementById('homepage-content').classList.add('hidden');
+            document.getElementById('article-content').classList.remove('hidden');
+            document.getElementById('category-content').classList.add('hidden');
+
+            // Populate article content
+            document.getElementById('article-category').textContent = article.category;
+            document.getElementById('article-title').textContent = article.title;
+            document.getElementById('article-author').textContent = `By ${article.author}`;
+            document.getElementById('article-date').textContent = article.date;
+            document.getElementById('article-body').innerHTML = article.content;
+
+            // Add article image
+            const imageContainer = document.getElementById('article-image');
+            if (article.imageUrl) {
+                imageContainer.innerHTML = `
+                    <img src="${article.imageUrl}" class="w-full h-64 sm:h-80 md:h-96 lg:h-[32rem] object-cover rounded-lg" alt="${article.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <svg class="w-full h-64 sm:h-80 md:h-96 lg:h-[32rem] bg-gray-200 rounded-lg hidden" viewBox="0 0 800 400">
+                        <rect width="800" height="400" fill="#e5e7eb"/>
+                        <rect x="50" y="50" width="700" height="200" fill="#3b82f6" opacity="0.8"/>
+                        <text x="400" y="160" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Article Image</text>
+                        <circle cx="200" cy="300" r="30" fill="#fbbf24"/>
+                        <rect x="300" y="280" width="200" height="40" fill="#10b981"/>
+                    </svg>
+                `;
+            } else {
+                imageContainer.innerHTML = `
+                    <svg class="w-full h-64 sm:h-80 md:h-96 lg:h-[32rem] bg-gray-200 rounded-lg" viewBox="0 0 800 400">
+                        <rect width="800" height="400" fill="#e5e7eb"/>
+                        <rect x="50" y="50" width="700" height="200" fill="#3b82f6" opacity="0.8"/>
+                        <text x="400" y="160" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Article Image</text>
+                        <circle cx="200" cy="300" r="30" fill="#fbbf24"/>
+                        <rect x="300" y="280" width="200" height="40" fill="#10b981"/>
+                    </svg>
+                `;
+            }
+
+            // Add related stories
+            const relatedContainer = document.getElementById('related-stories');
+            relatedContainer.innerHTML = `
+                <article class="cursor-pointer hover:bg-gray-50 p-4 rounded" onclick="showArticle('politics-1')">
+                    <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-3" viewBox="0 0 300 150">
+                        <rect width="300" height="150" fill="#e5e7eb"/>
+                        <rect x="20" y="20" width="260" height="80" fill="#dc2626" opacity="0.7"/>
+                        <text x="150" y="70" text-anchor="middle" fill="white" font-size="12">Related Story</text>
+                    </svg>
+                    <h4 class="font-semibold text-gray-900 mb-2">Senate Passes Major Infrastructure Bill</h4>
+                    <p class="text-sm text-news-gray">Bipartisan support leads to historic investment...</p>
+                </article>
+                <article class="cursor-pointer hover:bg-gray-50 p-4 rounded" onclick="showArticle('tech-1')">
+                    <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-3" viewBox="0 0 300 150">
+                        <rect width="300" height="150" fill="#e5e7eb"/>
+                        <rect x="50" y="30" width="200" height="90" fill="#8b5cf6" opacity="0.8"/>
+                        <text x="150" y="80" text-anchor="middle" fill="white" font-size="12">Related Story</text>
+                    </svg>
+                    <h4 class="font-semibold text-gray-900 mb-2">AI Breakthrough in Medical Diagnosis</h4>
+                    <p class="text-sm text-news-gray">Machine learning improves accuracy rates...</p>
+                </article>
+                <article class="cursor-pointer hover:bg-gray-50 p-4 rounded" onclick="showArticle('sports-1')">
+                    <svg class="w-full h-32 sm:h-36 md:h-40 bg-gray-200 rounded mb-3" viewBox="0 0 300 150">
+                        <rect width="300" height="150" fill="#e5e7eb"/>
+                        <circle cx="150" cy="75" r="40" fill="#16a34a" opacity="0.8"/>
+                        <text x="150" y="80" text-anchor="middle" fill="white" font-size="12">Related Story</text>
+                    </svg>
+                    <h4 class="font-semibold text-gray-900 mb-2">Championship Finals Set for This Weekend</h4>
+                    <p class="text-sm text-news-gray">Two powerhouse teams prepare for showdown...</p>
+                </article>
+            `;
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showCategory(category) {
+            document.getElementById('homepage-content').classList.add('hidden');
+            document.getElementById('article-content').classList.add('hidden');
+            document.getElementById('category-content').classList.remove('hidden');
+            document.getElementById('admin-content').classList.add('hidden');
+
+            const categoryTitles = {
+                'politics': 'Politics',
+                'sports': 'Sports',
+                'entertainment': 'Entertainment',
+                'tech': 'Technology',
+                'business': 'Business',
+                'health': 'Health'
+            };
+
+            document.getElementById('category-title').textContent = categoryTitles[category] || 'News';
+
+            // Generate category articles (including user-generated ones)
+            const articlesContainer = document.getElementById('category-articles');
+            articlesContainer.innerHTML = generateCategoryArticles(category);
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function generateCategoryArticles(category) {
+            const sampleArticles = {
+                'politics': [
+                    { title: 'Senate Passes Major Infrastructure Bill', summary: 'Bipartisan support leads to historic investment in national infrastructure.' },
+                    { title: 'Election Security Measures Updated', summary: 'New protocols implemented to ensure voting integrity nationwide.' },
+                    { title: 'Budget Committee Reviews Spending', summary: 'Annual budget discussions focus on key priority areas.' },
+                    { title: 'International Trade Agreement Signed', summary: 'New partnership promises economic benefits for both nations.' },
+                    { title: 'Healthcare Policy Reforms Proposed', summary: 'Comprehensive changes aim to improve access and affordability.' },
+                    { title: 'Education Funding Initiative Launched', summary: 'Major investment in schools and educational technology announced.' }
+                ],
+                'sports': [
+                    { title: 'Championship Finals Set for This Weekend', summary: 'Two powerhouse teams prepare for the ultimate showdown.' },
+                    { title: 'Olympic Training Facilities Upgraded', summary: 'Athletes benefit from state-of-the-art training technology.' },
+                    { title: 'Record-Breaking Performance at Track Meet', summary: 'Young athlete shatters long-standing regional record.' },
+                    { title: 'Professional League Expansion Announced', summary: 'Two new teams to join the league next season.' },
+                    { title: 'Sports Medicine Breakthrough', summary: 'New treatment reduces recovery time for common injuries.' },
+                    { title: 'Youth Sports Program Receives Funding', summary: 'Community initiative expands access to athletic programs.' }
+                ],
+                'entertainment': [
+                    { title: 'Film Festival Announces Award Winners', summary: 'Independent films take center stage at prestigious event.' },
+                    { title: 'Streaming Platform Launches New Series', summary: 'Original content expands with highly anticipated drama series.' },
+                    { title: 'Music Industry Embraces New Technology', summary: 'Virtual concerts become mainstream entertainment option.' },
+                    { title: 'Theater Season Opens with Acclaimed Production', summary: 'Classic play receives modern interpretation to critical acclaim.' },
+                    { title: 'Celebrity Chef Opens New Restaurant', summary: 'Innovative cuisine concept debuts in downtown location.' },
+                    { title: 'Art Exhibition Breaks Attendance Records', summary: 'Museum showcases contemporary works to enthusiastic crowds.' }
+                ],
+                'tech': [
+                    { title: 'AI Breakthrough in Medical Diagnosis', summary: 'Machine learning technology improves diagnostic accuracy rates.' },
+                    { title: 'Cybersecurity Measures Enhanced', summary: 'New protocols protect user data from emerging threats.' },
+                    { title: 'Quantum Computing Milestone Achieved', summary: 'Research team demonstrates practical quantum advantage.' },
+                    { title: 'Green Technology Investment Surges', summary: 'Clean energy solutions attract record venture capital funding.' },
+                    { title: 'Social Media Platform Updates Privacy Policy', summary: 'Enhanced user controls give greater data protection options.' },
+                    { title: 'Autonomous Vehicle Testing Expands', summary: 'Self-driving cars begin trials in additional metropolitan areas.' }
+                ],
+                'business': [
+                    { title: 'Stock Market Reaches Record Highs', summary: 'Investor confidence drives market surge to unprecedented levels.' },
+                    { title: 'Major Corporate Merger Announced', summary: '$15 billion deal creates industry leader through strategic merger.' },
+                    { title: 'Startup Funding Reaches New Heights', summary: 'Venture capital funding reaches record levels for innovative startups.' },
+                    { title: 'Economic Growth Projections Revised Upward', summary: 'Economic growth projections revised upward following strong performance.' },
+                    { title: 'Cryptocurrency Market Shows Stability', summary: 'Cryptocurrency market shows increased stability with institutional adoption.' },
+                    { title: 'Supply Chain Innovations Reduce Costs', summary: 'Supply chain innovations reduce costs and improve delivery efficiency.' }
+                ],
+                'health': [
+                    { title: 'Breakthrough Cancer Treatment Shows Promise', summary: 'Revolutionary immunotherapy treatment shows remarkable success in trials.' },
+                    { title: 'Mental Health Awareness Campaign Launched', summary: 'Comprehensive initiative aims to reduce mental health stigma nationwide.' },
+                    { title: 'Nutrition Study Reveals Surprising Benefits', summary: 'Large-scale study reveals surprising benefits from previously overlooked foods.' },
+                    { title: 'Vaccine Development Accelerates', summary: 'Scientists accelerate vaccine development using innovative research techniques.' },
+                    { title: 'Exercise Guidelines Updated for Seniors', summary: 'Updated exercise recommendations help seniors maintain health and independence.' },
+                    { title: 'Telemedicine Adoption Continues to Grow', summary: 'Remote healthcare delivery continues expanding with improved technology.' }
+                ]
+            };
+
+            // Combine user articles with sample articles
+            const userCategoryArticles = userArticles[category] || [];
+            const sampleCategoryArticles = sampleArticles[category] || sampleArticles['tech'];
+            
+            // User articles first, then sample articles
+            const allArticles = [
+                ...userCategoryArticles.map(article => ({
+                    ...article,
+                    isUserGenerated: true
+                })),
+                ...sampleCategoryArticles.map((article, index) => ({
+                    ...article,
+                    id: `${category}-${index + 1}`,
+                    isUserGenerated: false
+                }))
+            ];
+            
+            return allArticles.map((article, index) => `
+                <article class="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow" onclick="showArticle('${article.isUserGenerated ? article.id : `${category}-${index - userCategoryArticles.length + 1}`}')">
+                    ${article.imageUrl ? 
+                        `<img src="${article.imageUrl}" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover" alt="${article.title}" onerror="this.src=''; this.style.display='none'; this.nextElementSibling.style.display='block';">
+                         <svg class="w-full h-48 sm:h-56 md:h-64 lg:h-72 bg-gray-200 hidden" viewBox="0 0 400 200">
+                            <rect width="400" height="200" fill="#e5e7eb"/>
+                            <rect x="30" y="30" width="340" height="100" fill="#3b82f6" opacity="0.7"/>
+                            <text x="200" y="90" text-anchor="middle" fill="white" font-size="16" font-weight="bold">${category.charAt(0).toUpperCase() + category.slice(1)} News</text>
+                         </svg>` :
+                        `<svg class="w-full h-48 sm:h-56 md:h-64 lg:h-72 bg-gray-200" viewBox="0 0 400 200">
+                            <rect width="400" height="200" fill="#e5e7eb"/>
+                            <rect x="30" y="30" width="340" height="100" fill="#3b82f6" opacity="0.7"/>
+                            <text x="200" y="90" text-anchor="middle" fill="white" font-size="16" font-weight="bold">${category.charAt(0).toUpperCase() + category.slice(1)} News</text>
+                        </svg>`
+                    }
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">${article.title}</h3>
+                        <p class="text-news-gray mb-4">${article.summary}</p>
+                        <div class="flex items-center text-sm text-news-gray">
+                            <span>By ${article.author || 'News Staff'}</span>
+                            <span class="mx-2">•</span>
+                            <span>${article.date || `${Math.floor(Math.random() * 12) + 1} hours ago`}</span>
+                            ${article.isUserGenerated ? '<span class="ml-2 px-2 py-1 bg-green-100 text-green-700 text-xs rounded">Your Article</span>' : ''}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function performSearch() {
+            const searchTerm = document.getElementById('search-input').value.trim();
+            if (searchTerm) {
+                alert(`Searching for: "${searchTerm}"\n\nSearch functionality would connect to a backend service to find relevant articles.`);
+            }
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with email: ${email}\n\nYou'll receive our daily newsletter with the latest news updates!`);
+            event.target.reset();
+        }
+
+        function toggleMobileMenu() {
+            // Mobile menu functionality would be implemented here
+            alert('Mobile menu would expand here with navigation options');
+        }
+
+        // Handle search on Enter key
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Secret admin access
+        let adminSequence = '';
+        document.addEventListener('keydown', function(e) {
+            adminSequence += e.key.toLowerCase();
+            
+            // Keep only the last 8 characters
+            if (adminSequence.length > 8) {
+                adminSequence = adminSequence.slice(-8);
+            }
+            
+            // Check for admin123 sequence
+            if (adminSequence.includes('admin123')) {
+                showAdmin();
+                adminSequence = ''; // Reset sequence
+            }
+        });
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987f94d50645b7b3',t:'MTc1OTM1OTY4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
